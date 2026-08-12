@@ -1,0 +1,40 @@
+# Keep secrets, virtualenvs, and caches out of the build context.
+# Without this file `COPY . .` shipped the local venv and a real .env into the
+# image: hundreds of megabytes, plus API keys baked into a layer.
+
+.env
+*.env
+!.env.example
+
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+
+.git/
+.github/
+.gitignore
+
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+data/
+.genai_index/
+*.index
+*.meta.json
+
+docs/
+benchmarks/
+tests/
+conftest.py
+
+*.md
+!README.md
+
+.vscode/
+.idea/
+.DS_Store

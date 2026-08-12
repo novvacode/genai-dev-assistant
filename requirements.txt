@@ -1,0 +1,30 @@
+# Runtime dependencies.
+# Lower bounds are the versions this project is developed and tested against;
+# upper bounds stop an unreviewed major release from breaking a fresh install.
+
+# ---- LLM providers -------------------------------------------------------
+groq>=1.4,<2
+openai>=1.40,<3
+# Required by the Ollama provider. It was previously imported but never
+# declared, so `LLM_PROVIDER=ollama` failed on a clean install.
+requests>=2.31,<3
+
+# ---- Configuration -------------------------------------------------------
+python-dotenv>=1.0,<2
+
+# ---- CLI -----------------------------------------------------------------
+typer>=0.12,<1
+rich>=13.0
+
+# ---- Web API -------------------------------------------------------------
+fastapi>=0.110,<1
+uvicorn[standard]>=0.27,<1
+pydantic>=2.6,<3
+
+# ---- Retrieval / vector search -------------------------------------------
+numpy>=1.26
+faiss-cpu>=1.8
+sentence-transformers>=2.7
+
+# ---- Caching -------------------------------------------------------------
+redis>=5.0,<9

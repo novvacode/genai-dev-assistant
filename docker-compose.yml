@@ -1,0 +1,43 @@
+# `version:` is obsolete in Compose v2 and emits a warning; it is omitted.
+
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      REDIS_HOST: redis
+      # Restrict file reads to the mounted workspace rather than the whole
+      # container filesystem.
+      ALLOWED_ROOT: /workspace
+    volumes:
+      # Mount the code you want analysed read-only. The application source
+      # itself is baked into the image; bind-mounting over /app would shadow
+      # it with the host tree, including a host virtualenv built for a
+      # different platform.
+      - ./:/workspace:ro
+      # Persist the embedding model between restarts.
+      - hf_cache:/app/.cache/huggingface
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+  hf_cache:
